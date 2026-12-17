@@ -1,4 +1,4 @@
-# Один раз после git clone WhisperLive: на видеокарте брать int8_float16 вместо float16.
+﻿# Один раз после git clone WhisperLive: на видеокарте брать int8_float16 вместо float16.
 # Нужно для карт с 6–8 ГБ (RTX 2060): иначе Large не помещается, Small занимает вдвое больше памяти.
 $WHISPERLIVE = "C:\Seti\WhisperLive"
 $f = "$WHISPERLIVE\whisper_live\backend\faster_whisper_backend.py"

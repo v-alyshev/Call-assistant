@@ -1,4 +1,4 @@
-# Прогон звонка: запись из папки audio или живой звук -> текст + PAD -> сервер подсказок.
+﻿# Прогон звонка: запись из папки audio или живой звук -> текст + PAD -> сервер подсказок.
 # Перед запуском должны работать сервер подсказок и сервер распознавания речи.
 # Запуск: двойной щелчок по start_run.bat или в PowerShell: .\start_run.ps1
 
@@ -53,6 +53,7 @@ $DUS_DEVICE = ""
 #   "--show-partial"       — печатать недоговорённые куски фраз
 $EXTRA = ""
 # =========================================================
+if (-not (Test-Path $PYTHON)) { Write-Host "Нет Python: $PYTHON`nСоздайте окружение (README, «Установка»): cd $ROOT\client; uv venv .venv; uv pip install --python .venv -r requirements.txt" -ForegroundColor Red; exit 1 }
 
 if ($CALL_ID -eq "") { $CALL_ID = "call-" + (Get-Date -Format "yyyyMMdd-HHmmss") }
 $env:PYTHONUTF8 = "1"

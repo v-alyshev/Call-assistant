@@ -1,4 +1,4 @@
-# Сервер подсказок (emr.py) + сайт: главная, экран оператора, логи.
+﻿# Сервер подсказок (emr.py) + сайт: главная, экран оператора, логи.
 # Запуск: двойной щелчок по start_hints.bat или в PowerShell: .\start_hints.ps1
 
 # ======================= НАСТРОЙКИ =======================
@@ -30,6 +30,7 @@ $LOGS = "$ROOT\logs\calls"
 #   $false — не печатать (обычно);  $true — для отладки
 $ACCESS_LOG = $false
 # =========================================================
+if (-not (Test-Path $PYTHON)) { Write-Host "Нет Python: $PYTHON`nСоздайте окружение (README, «Установка»): cd $ROOT\server; uv venv .venv; uv pip install --python .venv -r requirements.txt" -ForegroundColor Red; exit 1 }
 
 $args_ = @("$ROOT\server\emr.py", "--host", $LISTEN, "--port", $PORT, "--whisper", $WHISPER, "--logs", $LOGS)
 if ($ACCESS_LOG) { $args_ += "--access-log" }
