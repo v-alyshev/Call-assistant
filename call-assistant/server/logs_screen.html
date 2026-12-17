@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Логи звонков</title>
+<style>
+ :root{color-scheme:dark}
+ body{font-family:system-ui,sans-serif;margin:0;background:#16181c;color:#e6e8eb}
+ header{padding:10px 16px;background:#0f1114;color:#e6e8eb;display:flex;gap:16px;align-items:center}
+ header a{color:#9ec3e8}
+ main{display:grid;grid-template-columns:280px 1fr;gap:16px;padding:16px}
+ .card{background:#1f2228;border-radius:3px;padding:12px 14px;box-shadow:0 1px 3px #0008;margin-bottom:16px}
+ .item{padding:8px;border-radius:6px;cursor:pointer;border-bottom:1px solid #2c3038}
+ .item:hover,.item.sel{background:#2a2f37}
+ .muted{color:#9aa1ab;font-size:12px}
+ .sum{display:flex;gap:18px;flex-wrap:wrap}.sum div b{display:block;font-size:20px}
+ table{border-collapse:collapse;width:100%;font-size:14px}
+ td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #2c3038;vertical-align:top}
+ th{font-size:12px;color:#9aa1ab;font-weight:600}
+ .cl{color:#5b9bd5;font-weight:600}.op{color:#b4bac3;font-weight:600}
+ .h{margin:4px 0;padding:4px 8px;border-left:4px solid #6b727c;background:#24282f;font-size:13px}
+ .h.used{border-color:#5fb37a;background:#1f2e24}.h.expired{opacity:.6}
+ .ok{color:#5fb37a}.bad{color:#e0625a}
+ header{border-bottom:1px solid #2c3038}
+ .card{border:1px solid #2c3038}
+</style></head><body>
+<header><b>Логи звонков</b><a href="/">← Главная</a><a href="/ui">Экран оператора</a></header>
+<main>
+ <div class="card"><b>Звонки</b><div id="list" class="muted">Загружаю…</div></div>
+ <div><div id="view" class="card muted">Выберите звонок слева</div></div>
+</main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f2=v=>(v>=0?"+":"")+Number(v).toFixed(2);
+const RES={success:'<span class="ok">клиенту стало лучше</span>',failure:'<span class="bad">клиенту стало хуже</span>',neutral:'без изменений'};
+async function list(){const d=await (await fetch("/api/logs")).json();
+ document.getElementById("list").innerHTML=d.logs.length?d.logs.map(x=>`<div class="item" data-n="${esc(x.name)}">${esc(x.call_id||x.name)}<div class="muted">${esc((x.ended||"").replace("T"," "))}${x.summary?` · фраз ${x.summary.phrases} · подсказок сказано ${x.summary.hints_used}/${x.summary.hints_shown}`:""}</div></div>`).join(""):"Пока нет ни одного звонка. Лог появляется, когда прогон заканчивается.";}
+document.getElementById("list").onclick=async e=>{const it=e.target.closest(".item"); if(!it) return;
+ document.querySelectorAll(".item").forEach(x=>x.classList.toggle("sel",x===it));
+ const d=await (await fetch("/api/logs/"+encodeURIComponent(it.dataset.n))).json(); show(d);};
+function show(d){const s=d.summary;
+ const rows=d.turns.map(t=>`<tr><td class="muted">${Number(t.start).toFixed(1)} с</td>
+  <td class="${t.speaker=="client"?"cl":"op"}">${t.speaker=="client"?"Клиент":"Оператор"}</td>
+  <td>${esc(t.text)}${t.hints.map(h=>`<div class="h ${h.status||""}">${esc(h.text)}<div class="muted">${esc(h.rule_name)} · ${
+    h.status=="used"?`сказана${h.auto?` (узнал сам, ${Math.round((h.similarity||0)*100)}%)`:" (кнопкой)"}${h.outcome?` → ${RES[h.outcome.result]||h.outcome.result}, P ${f2(h.outcome.delta.pleasure)}`:" → реакции клиента не было"}`:
+    h.status=="expired"?"не использована":"осталась активной"}</div></div>`).join("")}</td>
+  <td class="muted">${t.pad?`P ${f2(t.pad.P)}<br>A ${f2(t.pad.A)}<br>D ${f2(t.pad.D)}`:"—"}</td>
+  <td class="muted">${t.confidence!=null?Number(t.confidence).toFixed(2):""}</td></tr>`).join("");
+ document.getElementById("view").className="card";
+ document.getElementById("view").innerHTML=`<h3 style="margin-top:0">${esc(d.call_id)}</h3><div class="muted">${esc(d.started)} — ${esc(d.ended)}</div>
+ <div class="sum" style="margin:12px 0"><div><b>${s.phrases}</b>фраз</div><div><b>${s.client_phrases}</b>фраз клиента</div>
+ <div><b>${s.hints_shown}</b>подсказок показано</div><div><b>${s.hints_used}</b>сказано (сам узнал: ${s.hints_used_auto})</div>
+ <div><b class="ok">${s.outcomes.success}</b>помогли</div><div><b>${s.outcomes.neutral}</b>без изменений</div><div><b class="bad">${s.outcomes.failure}</b>навредили</div></div>
+ <table><tr><th>Время</th><th>Кто</th><th>Фраза и подсказки</th><th>PAD</th><th>Доверие</th></tr>${rows}</table>`;}
+list();
+</script></body></html>

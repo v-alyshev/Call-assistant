@@ -1,0 +1,38 @@
+# Окружения и кэш Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Логи: папки остаются (.gitkeep), содержимое — нет
+logs/**
+!logs/
+!logs/*/
+!logs/**/.gitkeep
+
+# Аудио для тестов не храним в git (тяжёлое и личное)
+audio/*
+!audio/README.md
+!audio/.gitkeep
+
+# Модели — вне репозитория
+*.bin
+*.safetensors
+*.pt
+*.onnx
+models/
+
+# Рабочие файлы сервера (создаются из demo_*.json при первом запуске)
+server/emotional_rules.json
+server/synonyms_config.json
+server/call_logs/
+*.tmp
+
+# Выводы прогонов
+*.jsonl
+
+# Система и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

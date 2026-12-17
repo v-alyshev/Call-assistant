@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Подсказки оператору</title>
+<style>
+ :root{color-scheme:dark}
+ body{font-family:system-ui,sans-serif;margin:0;background:#16181c;color:#e6e8eb}
+ header{padding:10px 16px;background:#0f1114;color:#e6e8eb;display:flex;gap:16px;align-items:center}
+ main{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:16px}
+ .card{background:#1f2228;border-radius:3px;padding:12px 14px;box-shadow:0 1px 3px #0008;margin-bottom:16px}
+ h3{margin:4px 0 10px}
+ .axis{margin:8px 0}.axis b{display:inline-block;width:110px}
+ .bar{position:relative;height:10px;background:#2c3038;border-radius:5px;margin-top:4px}
+ .bar i{position:absolute;top:-3px;width:4px;height:16px;background:#e6e8eb;border-radius:2px;transition:left .3s}
+ .bar:after{content:"";position:absolute;left:50%;top:0;width:1px;height:10px;background:#6b727c}
+ .ends{display:flex;justify-content:space-between;font-size:11px;color:#8a919b}
+ .hint{border-left:5px solid #6b727c;padding:8px 10px;margin:8px 0;background:#24282f}
+ .A{border-color:#e0625a}.B{border-color:#d9a441}.C{border-color:#5fb37a}
+ .hint small,.muted{color:#9aa1ab}.hint button{float:right;margin-left:8px}
+ .used{background:#1f2e24}.expired{opacity:.45}
+ .st{float:right;font-size:12px;color:#5fb37a;margin-left:8px}.expired .st{color:#8a919b}
+ .feed div{padding:4px 0;border-bottom:1px solid #2c3038}
+ .who{display:inline-block;width:80px;font-weight:600}.cl{color:#5b9bd5}.op{color:#b4bac3}
+ .t{color:#8a919b;font-size:12px;width:52px;display:inline-block}
+ .pad{color:#8a919b;font-size:12px;margin-left:6px}
+ .help{font-size:13px;color:#b4bac3;line-height:1.45}
+ header{border-bottom:1px solid #2c3038}
+ .card{border:1px solid #2c3038}
+</style></head><body>
+<header><a href="/" style="color:#9ec3e8">← Главная</a><b>Подсказки оператору</b><span>Звонок: <select id="call"></select></span><span id="status"></span><a href="/logs" style="color:#9ec3e8;margin-left:auto">Логи звонков →</a></header>
+<main>
+ <div>
+  <div class="card"><h3>Клиент сейчас</h3>
+   <div class="muted" style="font-size:12px">Среднее по 3 последним фразам клиента</div>
+   <div class="axis"><b>Приятность</b><span id="vP">—</span><div class="bar"><i id="P"></i></div><div class="ends"><span>неприятно</span><span>приятно</span></div></div>
+   <div class="axis"><b>Возбуждение</b><span id="vA">—</span><div class="bar"><i id="A"></i></div><div class="ends"><span>спокоен</span><span>взволнован</span></div></div>
+   <div class="axis"><b>Контроль</b><span id="vD">—</span><div class="bar"><i id="D"></i></div><div class="ends"><span>подавлен</span><span>напорист</span></div></div>
+   <small id="conf" class="muted"></small></div>
+  <div class="card help"><b>Как пользоваться</b><br>
+   1. Открыть во время звонка (можно и заранее — страница сама найдёт звонок). Когда звонок кончится, он будет в «Логах».<br>
+   2. Справа внизу идут фразы обоих собеседников.<br>
+   3. Когда на фразу клиента срабатывает правило, сверху появляются подсказки.<br>
+   4. Нажимать ничего не нужно: если оператор произнёс подсказку (хотя бы половину её слов), сервер отметит её сам, остальные погаснут. Не сказал за 2 фразы — гаснут все. Кнопка «Использовал» — если сказал своими словами.<br>
+   5. По следующей фразе клиента сервер проверит, стало ли ему приятнее.</div>
+ </div>
+ <div>
+  <div class="card"><h3>Подсказки</h3><div id="hfor" class="muted"></div><div id="hints"><small class="muted">Пока нет</small></div></div>
+  <div class="card"><h3>Разговор</h3><div id="feed" class="feed"><small class="muted">Ждём реплик…</small></div></div>
+ </div>
+</main>
+<script>
+const q=new URLSearchParams(location.search); let call=q.get("call"); let shownHints="", shownFeed="";
+const sel=document.getElementById("call");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f2=v=>(v>=0?"+":"")+v.toFixed(2);
+let ended=false;
+async function calls(){try{const d=await (await fetch("/api/calls")).json();const ids=d.calls;
+ if(call&&!ids.includes(call)&&!ended){ended=true;
+  document.getElementById("status").innerHTML=`звонок ${esc(call)} закончился — <a href="/logs" style="color:#9ec3e8">смотреть в логах</a>`;}
+ if(ids.length&&ended){ended=false;call=null;}
+ if(ids.length&&(!call||!ids.includes(call))&&!q.get("call")){call=ids[ids.length-1];shownHints=shownFeed="";}
+ sel.innerHTML=ids.map(i=>`<option ${i==call?"selected":""}>${esc(i)}</option>`).join("");}catch(e){}}
+sel.onchange=()=>{call=sel.value;shownHints=shownFeed=""};
+function axis(k,v){document.getElementById(k).style.left=`calc(${(v+1)*50}% - 2px)`;document.getElementById("v"+k).textContent=f2(v);}
+async function tick(){try{
+ if(ended) return;
+ if(!call){document.getElementById("status").textContent="ждём звонок";return}
+ const d=await (await fetch(`/api/calls/${encodeURIComponent(call)}/last`)).json();
+ document.getElementById("status").textContent="связь есть";
+ const s=d.client_state; if(s){axis("P",s.P);axis("A",s.A);axis("D",s.D);
+  document.getElementById("conf").textContent="доверие "+s.confidence.toFixed(2)+" (1 = точно речь, 0 = шум/тишина)";}
+ const fk=d.feed.map(x=>x.turn_id).join();
+ if(fk!==shownFeed){shownFeed=fk;
+  document.getElementById("feed").innerHTML=d.feed.length?d.feed.slice().reverse().map(x=>
+   `<div><span class="t">${x.start.toFixed(1)} с</span><span class="who ${x.speaker=="client"?"cl":"op"}">${x.speaker=="client"?"Клиент":"Оператор"}</span>${esc(x.text)}`+
+   `<span class="pad">${x.pad?`P ${f2(x.pad.P)} A ${f2(x.pad.A)}`:"PAD —"}${x.hints?` · подсказок: ${x.hints}`:""}</span></div>`).join(""):'<small class="muted">Ждём реплик…</small>';}
+ const L=d.last; if(!L) return; const hk=L.turn_id+L.hints.map(h=>h.status).join();
+ if(hk===shownHints) return; shownHints=hk;
+ document.getElementById("hfor").textContent=`На фразу клиента (${L.start.toFixed(1)} с): «${L.text}»`;
+ document.getElementById("hints").innerHTML=L.hints.map(h=>
+  `<div class="hint ${h.level} ${h.status||""}" id="${esc(h.hint_id)}">${
+   h.status=="used"?`<span class="st">✓ сказано${h.auto?` (узнал сам, совпало ${Math.round((h.similarity||0)*100)}%)`:" (кнопкой)"}</span>`:
+   h.status=="expired"?`<span class="st">не использована</span>`:`<button data-id="${esc(h.hint_id)}">Использовал</button>`}
+   <div>${esc(h.text)}</div><small>${esc(h.rule_name)} · ${esc(h.advice)}</small></div>`).join("");
+}catch(e){document.getElementById("status").textContent="нет связи с сервером"}}
+document.getElementById("hints").onclick=async e=>{const id=e.target.dataset&&e.target.dataset.id; if(!id) return;
+ await fetch("/api/hint-used",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({call_id:call,hint_id:id})});
+ e.target.textContent="✓ отмечено"; shownHints="";};
+calls();setInterval(tick,500);setInterval(calls,2000);
+</script></body></html>

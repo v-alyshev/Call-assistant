@@ -1,0 +1,10 @@
+# Клиент: захват звука, распознавание через WhisperLive, эмоции WavLM -> PAD, мост к серверу.
+# torch ставить ОТДЕЛЬНО и первым, с видеокартой:
+#   Windows/Linux + NVIDIA:  uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+# (обычный torch из PyPI на Windows идёт без CUDA)
+git+https://github.com/collabora/WhisperLive.git
+sounddevice
+soundfile
+numpy
+scipy
+transformers

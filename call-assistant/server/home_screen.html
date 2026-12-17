@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Подсказки оператору</title>
+<style>
+ :root{color-scheme:dark}
+ *{box-sizing:border-box}
+ body{font-family:system-ui,sans-serif;margin:0;background:#16181c;color:#e6e8eb;min-height:100vh;display:flex;flex-direction:column}
+ header{padding:14px 28px;background:#0f1114;color:#e6e8eb;font-size:18px;font-weight:600}
+ main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 28px 80px}
+ .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%;max-width:1100px}
+ a.tile{display:flex;flex-direction:column;min-height:220px;background:#1f2228;border:1px solid #2c3038;border-radius:3px;padding:24px 26px;text-decoration:none;color:#e6e8eb;border-top:5px solid #5b9bd5;transition:box-shadow .15s,transform .15s}
+ a.tile:hover{box-shadow:0 6px 18px #0008;transform:translateY(-2px)}
+ a.tile b{font-size:22px;margin-bottom:14px}
+ a.tile ul{margin:0;padding-left:18px;font-size:14px;color:#b4bac3;line-height:1.6}
+ .tile.logs{border-top-color:#5fb37a}.tile.dbg{border-top-color:#8a919b}
+ .go{margin-top:auto;padding-top:16px;font-size:13px;color:#5b9bd5;font-weight:600}
+ .logs .go{color:#5fb37a}.dbg .go{color:#9aa1ab}
+ #st{position:fixed;right:16px;bottom:14px;font-size:12px;color:#9aa1ab;text-align:right;line-height:1.6;background:#1f2228ee;padding:8px 12px;border:1px solid #2c3038;border-radius:3px}
+ #st a{color:#9aa1ab;margin-left:8px}
+ .ok{color:#5fb37a}.bad{color:#e0625a}
+ @media(max-width:800px){.grid{grid-template-columns:1fr}a.tile{min-height:0}}
+ header{border-bottom:1px solid #2c3038}
+</style></head><body>
+<header>Подсказки оператору</header>
+<main><div class="grid">
+ <a class="tile" href="/ui"><b>Звонок</b><ul>
+  <li>Экран оператора</li><li>Состояние клиента</li><li>Разговор</li><li>Подсказки в реальном времени</li></ul><span class="go">Открыть →</span></a>
+ <a class="tile logs" href="/logs"><b>Логи</b><ul>
+  <li>Прошлые звонки</li><li>Весь разговор</li><li>Какие подсказки сказаны</li><li>Помогли ли они</li></ul><span class="go">Открыть →</span></a>
+ <a class="tile dbg" href="/docs"><b>Отладочная панель</b><ul>
+  <li>Все адреса сервера</li><li>Правила и статистика</li></ul><span class="go">Открыть →</span></a>
+</div></main>
+<div id="st">Проверяю…</div>
+<script>
+async function st(){const el=document.getElementById("st");try{
+ const [h,c,l,sv]=await Promise.all(["/api/health","/api/calls","/api/logs","/api/services"].map(u=>fetch(u).then(r=>r.json())));
+ el.innerHTML=`<span class="ok">● сервер подсказок работает</span> · правил: ${h.data.rules_loaded} · звонков идёт: ${c.calls.length} · логов: ${l.logs.length}`+
+  `<br>${sv.whisper?'<span class="ok">● распознавание речи работает</span>':'<span class="bad">● распознавание речи не отвечает</span>'} (${sv.whisper_addr})`+
+  `<br><a href="/api/rules">правила</a><a href="/api/stats">статистика</a><a href="/api/dashboard">сводка</a>`;
+}catch(e){el.innerHTML='<span class="bad">● сервер подсказок не отвечает</span>'}}
+st();setInterval(st,3000);
+</script></body></html>

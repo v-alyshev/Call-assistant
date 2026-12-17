@@ -1,0 +1,85 @@
+{
+  "emotionalResponseEngine": {
+    "rules": [
+      {
+        "rule_id": "ER-ANGRY",
+        "name": "Клиент раздражён",
+        "description": "Неприятно и возбуждённо: P ниже -0.2, A выше 0.25",
+        "trigger": {"client_emotion_pre": {"pleasure_max": -0.2, "arousal_min": 0.25}},
+        "action": "deescalate",
+        "suggested_responses": [
+          {"text": "Понимаю, ситуация неприятная. Давайте разберёмся вместе: что именно случилось?", "tone": "спокойный"},
+          {"text": "Спасибо, что сказали прямо. Я сейчас всё проверю.", "tone": "уверенный"}
+        ],
+        "feedback_to_operator": "Говорите медленнее и тише клиента, не перебивайте.",
+        "level": "A",
+        "confidence_threshold": 0.5
+      },
+      {
+        "rule_id": "ER-SAD",
+        "name": "Клиент расстроен",
+        "description": "Неприятно и вяло: P ниже -0.2, A ниже 0.2",
+        "trigger": {"client_emotion_pre": {"pleasure_max": -0.2, "arousal_max": 0.2}},
+        "action": "support",
+        "suggested_responses": [
+          {"text": "Сочувствую, что так вышло. Давайте посмотрим, чем я могу помочь прямо сейчас.", "tone": "тёплый"}
+        ],
+        "feedback_to_operator": "Покажите участие, предложите конкретный шаг.",
+        "level": "B",
+        "confidence_threshold": 0.5
+      },
+      {
+        "rule_id": "ER-CANCEL-ANGRY",
+        "name": "Раздражённый клиент хочет отказаться",
+        "description": "Слово про отмену и раздражение одновременно",
+        "trigger": {"client_keywords": ["отменить"], "client_emotion_pre": {"pleasure_max": -0.2, "arousal_min": 0.2}},
+        "action": "retain",
+        "suggested_responses": [
+          {"text": "Я понимаю ваше решение. Перед тем как оформить отмену, можно я предложу вариант, который решит вашу проблему?", "tone": "спокойный"}
+        ],
+        "feedback_to_operator": "Сначала снимите раздражение, потом предлагайте.",
+        "level": "A",
+        "confidence_threshold": 0.5
+      },
+      {
+        "rule_id": "ER-CANCEL",
+        "name": "Клиент хочет отказаться",
+        "description": "Слово про отмену",
+        "trigger": {"client_keywords": ["отменить"]},
+        "action": "retain",
+        "suggested_responses": [
+          {"text": "Подскажите, пожалуйста, что именно вас не устроило? Возможно, это можно исправить.", "tone": "нейтральный"}
+        ],
+        "feedback_to_operator": "Выясните причину до оформления отмены.",
+        "level": "B",
+        "confidence_threshold": 0.5
+      },
+      {
+        "rule_id": "ER-PRICE",
+        "name": "Возражение по цене",
+        "description": "Клиент говорит, что дорого",
+        "trigger": {"client_keywords": ["дорого"]},
+        "action": "value",
+        "suggested_responses": [
+          {"text": "Давайте посмотрим, что входит в стоимость, и подберём тариф, который подойдёт лучше.", "tone": "нейтральный"}
+        ],
+        "feedback_to_operator": "Говорите о пользе, а не о цене.",
+        "level": "B",
+        "confidence_threshold": 0.5
+      },
+      {
+        "rule_id": "ER-POSITIVE",
+        "name": "Клиент доволен",
+        "description": "Приятно: P выше 0.3",
+        "trigger": {"client_emotion_pre": {"pleasure_min": 0.3}},
+        "action": "reinforce",
+        "suggested_responses": [
+          {"text": "Рад, что получилось! Может, ещё чем-то помочь?", "tone": "дружелюбный"}
+        ],
+        "feedback_to_operator": "Хороший момент закрепить результат.",
+        "level": "C",
+        "confidence_threshold": 0.5
+      }
+    ]
+  }
+}
