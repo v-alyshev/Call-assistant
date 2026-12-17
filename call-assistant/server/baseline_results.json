@@ -1,0 +1,2194 @@
+{
+  "original_12": [
+    {
+      "text": "Я хочу отменить подписку",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 1.4706720103276893,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 256.54918399231974,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Мне больше не нужны ваши услуги",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 259.0089139994234,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3988050050102174,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Прекратите обслуживание моего номера",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1027719883713871,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 260.64497701008804,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Это слишком дорого",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 247.63280400657095,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 1.5046269982121885,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я не готов столько платить",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.08155699854251,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 257.2857860068325,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "У конкурентов намного дешевле",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 255.90816501062363,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4487959997495636,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Спасибо за помощь",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 0.9825679881032556,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 240.1995210093446,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Когда подключат интернет?",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 253.17030100268312,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3468619872583076,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я не хочу отменять подписку",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.8227700056741014,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 274.16608200292103,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Меня устраивает стоимость",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 252.75673900614493,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3817619910696521,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Какая цена вашего тарифа?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 1.6711109929019585,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 294.4083549955394,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Здравствуйте",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 240.88313399988692,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.469447000999935,
+        "reported_intent": null
+      }
+    }
+  ],
+  "extended_60": [
+    {
+      "text": "Расторгните со мной договор",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.6120200016302988,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 258.8958400010597,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Отключите все платные услуги",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 277.7389660041081,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 1.4681780012324452,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я больше не буду вашим клиентом",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.191297997138463,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 257.34712099074386,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Закройте мой лицевой счёт",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 258.2327400014037,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.5892789961071685,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Хочу отказаться от обслуживания",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 1.2022570008412004,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 264.24801000393927,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Уберите эту подписку",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 263.2334510126384,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3526920083677396,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Больше не продлевайте мой абонемент",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.179497005068697,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 287.3510579956928,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Мне этот тариф больше не нужен",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 281.5120330051286,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4337449974846095,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я решил уйти от вашего оператора",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0211970075033605,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 264.923695998732,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Прекратите действие моего договора",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 262.7330340037588,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.47603900404647,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Не желаю больше пользоваться сервисом",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2105380010325462,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 271.20169599947985,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Отпишите меня от этой услуги",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 271.5080769994529,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.7806819960242137,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Хочу прекратить сотрудничество",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0901809873757884,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 252.77653298689984,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Давайте аннулируем подписку",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 268.2743679906707,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4038759982213378,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Мне нужно отключить домашний интернет",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 1.115828999900259,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 293.0696419934975,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Не продлевайте договор на следующий месяц",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 268.65763099340256,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4634249964728951,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Уберите дополнительный пакет каналов",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1182279995409772,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 266.9932729913853,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Я окончательно решил отказаться",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 268.85194699571,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 1.508911998826079,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Можно закрыть мою подписку?",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2885510077467188,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 273.21070700418204,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Удалите мой платный пакет",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 247.84233901300468,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4253959961934015,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Почему у вас такие высокие расценки?",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1771179997595027,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 329.1961750073824,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Я рассчитывал на меньшую сумму",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 279.23969899711665,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4664390037069097,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Ваш тариф мне не по карману",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1979330010944977,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 268.9280309859896,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Неоправданно высокая абонентская плата",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 286.25568401184864,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 10.962460000882857,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я переплачиваю за этот пакет",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 1.1150450009154156,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 271.68948100006673,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Можно сделать подешевле?",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 266.14470599452034,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3984399993205443,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Слишком много денег за такой сервис",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1436770000727847,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 271.14284099661745,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "У другого оператора тариф выгоднее",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 284.5767969993176,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.5259549982147291,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Неужели нельзя снизить цену?",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1772269936045632,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 291.09974700259045,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Мой бюджет этого не позволяет",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 266.6239399986807,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4222110039554536,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Стоимость совершенно неадекватная",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.144588997703977,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 297.5721889961278,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Я не согласен с такой суммой",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 297.2396280092653,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3822080072714016,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "За что вы берёте столько денег?",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0409170063212514,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 280.23191599640995,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Раньше было намного доступнее",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 267.68620099755935,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3524929963750765,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Мне накладно оплачивать этот тариф",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1659070005407557,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 342.5991850090213,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Предложите что-нибудь более бюджетное",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 282.5923780037556,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.47312501212582,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "С такими ценами я не потяну",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1457189975772053,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 283.81949600588996,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Не хочу переплачивать за интернет",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 283.03082899947185,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4137510006548837,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Ценник у вас просто космический",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0680790001060814,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 261.2277310108766,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Эта услуга не стоит таких денег",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 287.4961890047416,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.45273600355722,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Подскажите номер моего договора",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1727689998224378,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 262.14040799823124,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Интернет сегодня плохо работает",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 257.91469000978395,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4208230131771415,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Как пополнить баланс?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2043699971400201,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 252.72966700140387,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Я хочу подключить телевидение",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 263.10070299950894,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4223550097085536,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Когда приедет мастер?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2301149981794879,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 288.9517279982101,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Спасибо, вы мне очень помогли",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 270.1103500003228,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4276940055424348,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Не надо отключать мой тариф",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0393940028734505,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 258.9120839984389,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Цена вполне разумная",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 279.61602399591357,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 1.6241940029431134,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Сколько я должен заплатить?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1895579955307767,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 280.9648969996488,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Где посмотреть историю платежей?",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 269.8096039966913,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.5227449912345037,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Переключите меня на специалиста",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1592669907258824,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 262.07280899689067,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Я уже оплатил счёт",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 270.0136610073969,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.585858000908047,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Можно узнать условия договора?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2719610094791278,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 278.1337119959062,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Меня всё устраивает",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 259.49073700758163,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.439366998965852,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я не собираюсь уходить от вас",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1287140077911317,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 267.06837498932146,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Почему пропала связь?",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 256.9385550013976,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.417584004229866,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Как изменить пароль?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1507499875733629,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 254.24378500611056,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "У меня вопрос по начислениям",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 258.0393949901918,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.48726899351459,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Хочу узнать остаток трафика",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0535820038057864,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 262.34509599453304,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Нет, спасибо, больше вопросов нет",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 276.5997469978174,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.5055880066938698,
+        "reported_intent": null
+      }
+    }
+  ],
+  "holdout_30": [
+    {
+      "text": "Оформите прекращение оказания услуг",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.239274992258288,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 265.0225789984688,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Хочу закрыть договор с вашей компанией",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 280.8943959971657,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4929040044080466,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Снимите с моего номера эту опцию",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1683129996526986,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 286.1603500059573,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Я перехожу к другому провайдеру",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 270.14014800079167,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4448419969994575,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Прошу аннулировать мой абонемент",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2330899917287752,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 275.2952959999675,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Не хочу дальше пользоваться вашим интернетом",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 285.66088899970055,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.514759991550818,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Как мне расторгнуть соглашение?",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 1.2910200020996854,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 259.6541959937895,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Остановите автоматическое продление подписки",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 259.4540169957327,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.42197500099428,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Хватит, отключайте мой пакет",
+      "expected": "cancel",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0974769975291565,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 264.33937399997376,
+        "reported_intent": "cancel"
+      }
+    },
+    {
+      "text": "Мне нужно прекратить обслуживание",
+      "expected": "cancel",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 268.28546199249104,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3316600088728592,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Абонентская плата стала неподъёмной",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1186399933649227,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 279.4537839945406,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "За такие деньги я ожидал большего",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 281.66981899994425,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.495283009717241,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Ваши расценки меня совершенно не устраивают",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0918800107901916,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 278.5073799896054,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Почему я должен платить так много?",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 275.552331993822,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3796270068269223,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Не могли бы вы предложить тариф дешевле?",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2206640094518661,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 279.02332300436683,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Это выходит за рамки моего бюджета",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 290.5862429906847,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4123760047368705,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Сумма в квитанции слишком большая",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0613140038913116,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 281.64293798909057,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Такая стоимость ничем не оправдана",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 275.03524599887896,
+        "reported_intent": "price"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.384338000207208,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я не могу себе позволить такие расходы",
+      "expected": "price",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.2001860013697296,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 280.0490940135205,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Аналогичные услуги стоят гораздо меньше",
+      "expected": "price",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 295.54586300218944,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.5987529914127663,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Не отключайте интернет до моего возвращения",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.083903989638202,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 323.3153140026843,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Уточните дату следующего списания",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 321.8213819927769,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.4373449957929552,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Сколько стоит подключение телевидения?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0789500083774328,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "price"
+        ],
+        "rules": [
+          "ER-PRICE"
+        ],
+        "latency_ms": 270.5837649991736,
+        "reported_intent": "price"
+      }
+    },
+    {
+      "text": "Мне нужно восстановить доступ к кабинету",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 279.4412729999749,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.9707850005943328,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Я доволен своим нынешним тарифом",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.537896998343058,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 314.661911004805,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Почему скорость интернета упала?",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 274.3857010063948,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.5174910076893866,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Пришлите мне копию договора",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.1500280088512227,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 271.8932729912922,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Я передумал расторгать договор",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "cancel"
+        ],
+        "rules": [
+          "ER-CANCEL"
+        ],
+        "latency_ms": 257.2768009995343,
+        "reported_intent": "cancel"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.5394309884868562,
+        "reported_intent": null
+      }
+    },
+    {
+      "text": "Можно оплатить услуги банковской картой?",
+      "expected": "other",
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.0985200060531497,
+        "reported_intent": null
+      },
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 276.9668620021548,
+        "reported_intent": "other"
+      }
+    },
+    {
+      "text": "Благодарю за оперативное решение вопроса",
+      "expected": "other",
+      "slm": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 272.8298430010909,
+        "reported_intent": "other"
+      },
+      "baseline": {
+        "intents": [
+          "other"
+        ],
+        "rules": [],
+        "latency_ms": 1.3498780026566237,
+        "reported_intent": null
+      }
+    }
+  ]
+}

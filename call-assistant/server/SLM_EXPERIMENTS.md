@@ -403,3 +403,235 @@ Batch size: 3.
 
 Решение: зафиксировать v5 для интеграции
 в исследовательский прототип.
+
+## Интеграция mDeBERTa v5 с FastAPI и EMR
+
+Дата: 2026-12-17.
+
+Архитектура:
+- IntentClassifier: семантическая классификация.
+- IntentService: асинхронная обертка.
+- ThreadPoolExecutor: один рабочий поток.
+- PyTorch: 6 вычислительных потоков.
+- Загрузка модели через FastAPI lifespan.
+- Инференс только для реплик клиента.
+- Семантические условия client_intents в Trigger.
+- Совместная проверка intent и PAD.
+
+### Интеграционное тестирование /api/phrase
+
+- Passed: 14/14 (100%).
+- Overall mean: 183.0 ms.
+- Overall median: 250.1 ms.
+- Client mean: 255.6 ms.
+- Operator mean: 1.1 ms.
+- Min: 1.0 ms.
+- Max: 272.4 ms.
+- HTTP errors: 0.
+
+Проверены:
+- Семантические интенты cancel, price, other.
+- Отрицание намерения.
+- Нейтральные вопросы о стоимости.
+- Совместная обработка intent и PAD.
+- Эмоциональные правила без интентов.
+- Пропуск классификации оператора.
+- Пустые реплики.
+- Совместимость REMOTE/MIC.
+
+Интеграция не показала заметного увеличения
+задержки относительно изолированной модели.
+
+Ограничения:
+- Последовательные HTTP-запросы.
+- Локальный сервер.
+- Знакомые модели тестовые реплики.
+- Whisper и WavLM не запущены.
+- Нагрузочное тестирование не проводилось.
+
+100% интеграционных тестов не означает
+100% точности классификатора.
+
+### Интеграционное тестирование /api/analyze
+
+- Passed: 5/5 (100%).
+- Client mean: 251.0 ms.
+- Client min: 240.3 ms.
+- Client max: 260.1 ms.
+- Operator latency: 1.0 ms.
+- HTTP errors: 0.
+
+Общий результат интеграционных тестов: 19/19.
+Оба API поддерживают семантические правила.
+Совместная обработка intent и PAD подтверждена.
+
+## Финальная контрольная выборка (Holdout)
+
+Модель: mDeBERTa v5.
+Пороги: cancel=0.35, price=0.60.
+Устройство: CPU, 6 физических P-ядер.
+Batch size: 2.
+Размер выборки: 30 новых синтетических реплик.
+По 10 реплик каждого класса.
+Параметры модели после создания выборки не изменялись.
+
+### Результаты
+
+- Accuracy: 24/30 (80.00%).
+- Macro F1: 80.17%.
+- Mean latency: 266.2 ms.
+- Median latency: 264.5 ms.
+- Min latency: 249.6 ms.
+- Max latency: 301.1 ms.
+
+Confusion matrix (cancel, price, other):
+
+| Expected / Predicted | cancel | price | other |
+|---|---:|---:|---:|
+| cancel | 7 | 0 | 3 |
+| price | 0 | 9 | 1 |
+| other | 1 | 1 | 8 |
+
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| cancel | 87.50% | 70.00% | 77.78% |
+| price | 90.00% | 90.00% | 90.00% |
+| other | 66.67% | 80.00% | 72.73% |
+
+### Анализ ошибок
+
+- Пропущено 3 намерения отказаться от услуги.
+- Пропущено 1 возражение по цене.
+- 1 нейтральный вопрос ошибочно отнесен к price.
+- 1 отрицание отказа ошибочно отнесено к cancel.
+
+### Итог исследования
+
+Выбрана модель MoritzLaurer/mDeBERTa-v3-base-mnli-xnli.
+Дополнительное обучение не проводилось.
+
+Точность на настроечной выборке: 80%.
+Точность на контрольной выборке: 80%.
+Интеграционные тесты: 19/19.
+
+Средняя задержка HTTP-запроса клиента: 255.6 ms.
+Средняя задержка HTTP-запроса оператора: 1.1 ms.
+
+Целевая средняя задержка менее 300 ms достигнута.
+Целевая точность 90% не достигнута.
+
+Ограничения:
+- Маленькие синтетические выборки.
+- Нет оценки на реальных телефонных разговорах.
+- Нет оценки устойчивости к ошибкам Whisper.
+- Нет нагрузочного тестирования.
+- NLI scores не являются калиброванными вероятностями.
+
+Версия v5 зафиксирована как итоговый прототип.
+
+## Сравнение с исходным проектом (A/B benchmark)
+
+Дата: 2026-12-17.
+
+Baseline: e134591 (Win_scripts_fixes).
+Experimental: feature/slm-intent, mDeBERTa v5.
+
+Методика:
+- Исходный сервер запущен через git worktree.
+- Baseline: порт 8001.
+- Experimental: порт 8000.
+- Одинаковые 6 физических P-ядер.
+- Одинаковое Python-окружение.
+- Последовательные HTTP-запросы /api/phrase.
+- Чередование порядка запросов.
+- Прогрев обоих серверов.
+- Уникальный call_id для каждой реплики.
+- PAD отключен для изоляции семантического анализа.
+- Используются активированные правила ER-CANCEL и ER-PRICE.
+- Отсутствие семантических правил соответствует other.
+- Всего 102 реплики, 204 измеряемых HTTP-запроса.
+
+### Accuracy
+
+| Dataset | Baseline | mDeBERTa v5 | Gain |
+|---|---:|---:|---:|
+| Original 12 | 7/12 (58.33%) | 11/12 (91.67%) | +33.33 pp |
+| Extended 60 | 24/60 (40.00%) | 48/60 (80.00%) | +40.00 pp |
+| Holdout 30 | 11/30 (36.67%) | 24/30 (80.00%) | +43.33 pp |
+| Total 102 | 42/102 (41.18%) | 83/102 (81.37%) | +40.20 pp |
+
+### Macro F1
+
+| Dataset | Baseline | mDeBERTa v5 |
+|---|---:|---:|
+| Original 12 | 52.22% | 90.77% |
+| Extended 60 | 31.26% | 80.42% |
+| Holdout 30 | 23.15% | 80.17% |
+
+### Holdout class metrics
+
+| Class | Baseline P | Baseline R | Baseline F1 | SLM P | SLM R | SLM F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| cancel | 100% | 10% | 18.18% | 87.50% | 70% | 77.78% |
+| price | 0% | 0% | 0% | 90% | 90% | 90% |
+| other | 34.48% | 100% | 51.28% | 66.67% | 80% | 72.73% |
+
+### HTTP latency
+
+| Dataset | Baseline mean | SLM mean | Baseline median | SLM median |
+|---|---:|---:|---:|---:|
+| Original 12 | 1.39 ms | 257.72 ms | 1.42 ms | 256.23 ms |
+| Extended 60 | 1.48 ms | 273.10 ms | 1.35 ms | 269.37 ms |
+| Holdout 30 | 1.33 ms | 279.84 ms | 1.34 ms | 277.74 ms |
+
+Weighted mean across 102 samples:
+- Baseline: approximately 1.43 ms.
+- SLM: approximately 273.27 ms.
+
+Maximum latency:
+- Baseline: 10.96 ms.
+- SLM: 342.60 ms.
+
+### Paired comparison
+
+| Dataset | SLM wins | Baseline wins | Both correct | Both wrong |
+|---|---:|---:|---:|---:|
+| Original 12 | 4 | 0 | 7 | 1 |
+| Extended 60 | 29 | 5 | 19 | 7 |
+| Holdout 30 | 15 | 2 | 9 | 4 |
+| Total | 48 | 7 | 35 | 12 |
+
+Ambiguous predictions: 0 for both systems.
+
+### Main findings
+
+Holdout:
+- Accuracy increased from 36.67% to 80%.
+- Absolute improvement: 43.33 percentage points.
+- Relative accuracy increase: 118.18%.
+- Error count decreased from 19 to 6.
+- Error reduction: 68.42%.
+- Macro F1 increased from 23.15% to 80.17%.
+- Mean HTTP latency increased from 1.33 to 279.84 ms.
+- Additional latency: 278.51 ms.
+
+All datasets:
+- Correct predictions: 42 -> 83.
+- Errors: 60 -> 19.
+- Error reduction: 68.33%.
+
+### Limitations
+
+- Synthetic datasets, not real calls.
+- Original and extended datasets used during model tuning.
+- Holdout dataset not used for parameter tuning.
+- Baseline uses original unmodified demo keyword rules.
+- Optimized keyword baseline was not evaluated.
+- No concurrent load testing.
+- No simultaneous Whisper/WavLM inference.
+- Average latency target achieved, but individual requests
+  can exceed 300 ms.
+- Target accuracy of 90% was not achieved.
+
+Benchmark script: benchmark_baseline.py.
+Raw results: baseline_results.json.
