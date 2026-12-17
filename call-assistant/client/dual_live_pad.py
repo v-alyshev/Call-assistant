@@ -21,18 +21,19 @@ from whisper_live.client import StreamingTranscriptionClient
 
 from pad_mapping import add_pad_args, make_estimator
 from phrase_pad import PhrasePADAligner, log
+from prosody_stream import add_prosody_args, make_prosody
 
 TARGET_SR = 16_000
 
 
 def to_mono_16k_int16(data: np.ndarray, source_rate: int) -> np.ndarray:
     x = np.asarray(data)
-    if x.ndim == 2:
-        x = x.astype(np.float32).mean(axis=1)
     if x.dtype == np.int16:
         x = x.astype(np.float32) / 32768.0
     else:
         x = x.astype(np.float32)
+    if x.ndim == 2:
+        x = x.mean(axis=1)
     if source_rate != TARGET_SR:
         g = gcd(int(source_rate), TARGET_SR)
         x = resample_poly(x, TARGET_SR // g, int(source_rate) // g)
@@ -97,6 +98,7 @@ def whisper_worker(label, q, aligner, args, stop):
 
 
 def emotion_worker(label, q, estimator, aligner, args, stop):
+    prosody = make_prosody(args)
     win = max(1, int(args.emotion_window * TARGET_SR))
     hop = max(1, int(args.emotion_hop * TARGET_SR))
     buffer = np.empty(0, dtype=np.int16)
@@ -107,6 +109,8 @@ def emotion_worker(label, q, estimator, aligner, args, stop):
             pcm = q.get(timeout=0.2)
         except queue.Empty:
             continue
+        if prosody is not None:
+            aligner.add_acoustic(prosody.feed(pcm))
         buffer = np.concatenate((buffer, pcm))
         samples_seen += len(pcm)
         if len(buffer) > win + hop:
@@ -129,7 +133,8 @@ def emotion_worker(label, q, estimator, aligner, args, stop):
 
 
 def run_channel(label, device, args, estimator, stop):
-    aligner = PhrasePADAligner(label, min_confidence=args.min_confidence)
+    aligner = PhrasePADAligner(label, min_confidence=args.min_confidence,
+                                     prosody_weight=args.prosody_weight if args.prosody else 0.0)
     capture_q = queue.Queue(maxsize=args.queue_blocks)
     asr_q = queue.Queue(maxsize=args.queue_blocks)
     emotion_q = queue.Queue(maxsize=args.queue_blocks)
@@ -166,6 +171,7 @@ def main():
     p.add_argument("--queue-blocks", type=int, default=50)
     p.add_argument("--show-partial", action="store_true")
     add_pad_args(p)
+    add_prosody_args(p)
     args = p.parse_args()
 
     log("Загрузка модели эмоций (один раз)...")

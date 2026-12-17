@@ -19,6 +19,7 @@ from whisper_live.client import StreamingTranscriptionClient
 
 from pad_mapping import add_pad_args, make_estimator
 from phrase_pad import PhrasePADAligner, log
+from prosody_stream import add_prosody_args, make_prosody
 
 SR = 16000
 
@@ -36,6 +37,7 @@ def load_pcm(path):
 
 def emotion_worker(label, q, estimator, aligner, args, stop_event):
     """Скользящее окно: 4 с каждые 2 с. Каждое окно -> точка PAD."""
+    prosody = make_prosody(args)
     win = int(args.emotion_window * SR)
     hop = int(args.emotion_hop * SR)
     ring = np.empty(0, dtype=np.float32)
@@ -46,6 +48,8 @@ def emotion_worker(label, q, estimator, aligner, args, stop_event):
             chunk = q.get(timeout=0.2)
         except queue.Empty:
             continue
+        if prosody is not None:
+            aligner.add_acoustic(prosody.feed(chunk))
         ring = np.concatenate((ring, chunk.astype(np.float32) / 32768.0))
         consumed += len(chunk)
         if len(ring) > win + hop:
@@ -122,6 +126,7 @@ def main():
     ap.add_argument("--queue-size", type=int, default=40)
     ap.add_argument("--show-partial", action="store_true")
     add_pad_args(ap)
+    add_prosody_args(ap)
     args = ap.parse_args()
 
     log(f"Загрузка модели эмоций: {args.dus_model}")
@@ -129,7 +134,8 @@ def main():
     errors, jobs = [], []
     for label, path in (("MIC", args.mic), ("REMOTE", args.remote)):
         audio = load_pcm(path)
-        aligner = PhrasePADAligner(label, min_confidence=args.min_confidence)
+        aligner = PhrasePADAligner(label, min_confidence=args.min_confidence,
+                                     prosody_weight=args.prosody_weight if args.prosody else 0.0)
         q = queue.Queue(maxsize=args.queue_size)
         stop = threading.Event()
         t_emo = threading.Thread(target=emotion_worker,

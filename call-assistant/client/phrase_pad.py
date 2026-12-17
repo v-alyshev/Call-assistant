@@ -41,8 +41,10 @@ def default_emit(record: dict) -> None:
 
 class PhrasePADAligner:
     def __init__(self, speaker: str, emit: Callable[[dict], None] = default_emit,
-                 keep_seconds: float = 60.0, min_confidence: float = 0.2):
+                 keep_seconds: float = 60.0, min_confidence: float = 0.2, prosody_weight: float = 0.0):
         self.speaker = speaker
+        self.prosody_weight = prosody_weight
+        self.acoustic = []
         self.emit = emit
         self.keep_seconds = keep_seconds
         # Окна, где «другого» больше 1-min_confidence (тишина, шум), не берём.
@@ -60,6 +62,13 @@ class PhrasePADAligner:
             cutoff = self.emotion_clock - self.keep_seconds
             self.windows = [w for w in self.windows if w.end >= cutoff]
             self._flush(force=False)
+
+    def add_acoustic(self, windows) -> None:
+        with self.lock:
+            self.acoustic.extend(windows)
+            if windows:
+                cutoff = windows[-1].end - self.keep_seconds
+                self.acoustic = [w for w in self.acoustic if w.end >= cutoff]
 
     # --- вызывается из потока распознавания (готовая фраза)
     def add_phrase(self, start: float, end: float, text: str) -> None:
@@ -109,6 +118,19 @@ class PhrasePADAligner:
         }
         if pad is not None:
             rec["pad"] = {"P": round(pad.P, 3), "A": round(pad.A, 3), "D": round(pad.D, 3)}
+            overlaps = [(w, min(w.end, ph.end) - max(w.start, ph.start))
+                        for w in self.acoustic if w.arousal is not None]
+            overlaps = [(w, overlap) for w, overlap in overlaps if overlap > 0]
+            if self.prosody_weight and overlaps:
+                seconds = sum(o for _, o in overlaps)
+                acoustic_a = sum(w.arousal * o for w, o in overlaps) / seconds
+                coverage = min(1.0, seconds / (ph.end - ph.start))
+                weight = self.prosody_weight * coverage
+                rec["pad"]["A"] = round((1-weight)*pad.A + weight*acoustic_a, 3)
+                rec["extra"] = {"prosody": {"arousal": round(acoustic_a, 3),
+                    "wavlm_arousal": round(pad.A, 3), "coverage": round(coverage, 3),
+                    "weight": round(weight, 3), "windows": len(overlaps),
+                    "tempo_used": False}}
             rec["confidence"] = round(pad.confidence, 3)
             rec["top_emotion"] = pad.top
             rec["emotions"] = {k: round(v, 3) for k, v in pad.emotions.items()}

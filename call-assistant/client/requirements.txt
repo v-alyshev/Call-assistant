@@ -8,3 +8,6 @@ soundfile
 numpy
 scipy
 transformers
+
+praat-parselmouth
+webrtcvad-wheels
