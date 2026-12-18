@@ -1,0 +1,347 @@
+{
+  "cancel": {
+    "initial": "clarify",
+    "stages": {
+      "clarify": {
+        "description": "Уточнение услуги и намерения",
+        "transitions": {
+          "consider_options": "options",
+          "confirm_cancel": "procedure"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_cancel_clarify_01",
+            "tone": "neutral",
+            "text": "Уточните, пожалуйста, какую услугу вы хотите отключить."
+          },
+          {
+            "script_id": "ctx_cancel_clarify_02",
+            "tone": "empathic",
+            "text": "Понимаю. Скажите, от какой именно услуги вы решили отказаться?"
+          },
+          {
+            "script_id": "ctx_cancel_clarify_03",
+            "tone": "concise",
+            "text": "Какую услугу отключаем?"
+          }
+        ]
+      },
+      "options": {
+        "description": "Обсуждение альтернатив только с согласия клиента",
+        "transitions": {
+          "confirm_cancel": "procedure",
+          "keep_service": "finish"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_cancel_options_01",
+            "tone": "consultative",
+            "text": "Какие условия нужно изменить, чтобы услуга вам подходила? Проверю доступные варианты."
+          },
+          {
+            "script_id": "ctx_cancel_options_02",
+            "tone": "empathic",
+            "text": "Понимаю, что нынешние условия вас не устраивают. Если хотите, посмотрим, что можно изменить."
+          },
+          {
+            "script_id": "ctx_cancel_options_03",
+            "tone": "concise",
+            "text": "Что для вас важнее изменить: стоимость или возможности услуги?"
+          }
+        ]
+      },
+      "procedure": {
+        "description": "Уточнение порядка отключения после подтверждения намерения",
+        "transitions": {
+          "procedure_explained": "finish"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_cancel_procedure_01",
+            "tone": "neutral",
+            "text": "Я уточню порядок отключения, дату прекращения обслуживания и возможные начисления."
+          },
+          {
+            "script_id": "ctx_cancel_procedure_02",
+            "tone": "empathic",
+            "text": "Раз решение принято, не буду вас переубеждать. Уточню, какие действия нужны для отключения."
+          },
+          {
+            "script_id": "ctx_cancel_procedure_03",
+            "tone": "concise",
+            "text": "Проверю условия и порядок отключения.",
+            "template": "Проверю условия и порядок отключения услуги «{service}»."
+          }
+        ]
+      },
+      "finish": {
+        "description": "Подведение итогов без неподтверждённых обещаний",
+        "transitions": {},
+        "scripts": [
+          {
+            "script_id": "ctx_cancel_finish_01",
+            "tone": "neutral",
+            "text": "Давайте сверим, что мы выяснили и какие действия ещё необходимы."
+          },
+          {
+            "script_id": "ctx_cancel_finish_02",
+            "tone": "empathic",
+            "text": "Спасибо, что объяснили ситуацию. Остались ли вопросы по дальнейшим действиям?"
+          },
+          {
+            "script_id": "ctx_cancel_finish_03",
+            "tone": "concise",
+            "text": "Всё ли понятно по следующим шагам?"
+          }
+        ]
+      }
+    }
+  },
+  "price": {
+    "initial": "clarify",
+    "stages": {
+      "clarify": {
+        "description": "Уточнение причины недовольства стоимостью",
+        "transitions": {
+          "charge_identified": "review",
+          "wants_alternative": "options"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_price_clarify_01",
+            "tone": "neutral",
+            "text": "Уточните, пожалуйста, какая именно сумма или услуга вызывает вопросы."
+          },
+          {
+            "script_id": "ctx_price_clarify_02",
+            "tone": "empathic",
+            "text": "Понимаю, неожиданные расходы неприятны. Какая сумма вас удивила?"
+          },
+          {
+            "script_id": "ctx_price_clarify_03",
+            "tone": "concise",
+            "text": "По какому начислению возник вопрос?"
+          }
+        ]
+      },
+      "review": {
+        "description": "Проверка начислений и условий",
+        "transitions": {
+          "wants_alternative": "options",
+          "review_explained": "finish",
+          "needs_escalation": "escalate"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_price_review_01",
+            "tone": "neutral",
+            "text": "Проверю, за какой период начислена эта сумма и из чего она складывается."
+          },
+          {
+            "script_id": "ctx_price_review_02",
+            "tone": "consultative",
+            "text": "Давайте разберём платёж по пунктам, чтобы выяснить причину расхождения."
+          },
+          {
+            "script_id": "ctx_price_review_03",
+            "tone": "concise",
+            "text": "Сверю начисление с условиями тарифа.",
+            "template": "Сверю начисление за услугу «{service}» с условиями тарифа."
+          }
+        ]
+      },
+      "options": {
+        "description": "Подбор вариантов по запросу клиента",
+        "transitions": {
+          "review_explained": "finish",
+          "needs_escalation": "escalate"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_price_options_01",
+            "tone": "consultative",
+            "text": "Какие функции услуги вам необходимы? Проверю, есть ли подходящие варианты по стоимости."
+          },
+          {
+            "script_id": "ctx_price_options_02",
+            "tone": "empathic",
+            "text": "Понимаю, что важно уложиться в бюджет. Уточним, какие возможности нужно сохранить."
+          },
+          {
+            "script_id": "ctx_price_options_03",
+            "tone": "concise",
+            "text": "Проверю доступные тарифы с нужными вам функциями."
+          }
+        ]
+      },
+      "escalate": {
+        "description": "Вопрос о начислении требует дополнительной проверки",
+        "transitions": {
+          "review_explained": "finish"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_price_escalate_01",
+            "tone": "neutral",
+            "text": "Уточню, как передать вопрос на дополнительную проверку и какие сведения понадобятся."
+          },
+          {
+            "script_id": "ctx_price_escalate_02",
+            "tone": "empathic",
+            "text": "Понимаю, что вам нужен точный ответ. Уточню порядок дальнейшей проверки начисления."
+          },
+          {
+            "script_id": "ctx_price_escalate_03",
+            "tone": "concise",
+            "text": "Проверю, куда направить вопрос для уточнения."
+          }
+        ]
+      },
+      "finish": {
+        "description": "Подведение итогов проверки",
+        "transitions": {},
+        "scripts": [
+          {
+            "script_id": "ctx_price_finish_01",
+            "tone": "neutral",
+            "text": "Давайте сверим результат обсуждения и дальнейшие действия по начислению."
+          },
+          {
+            "script_id": "ctx_price_finish_02",
+            "tone": "empathic",
+            "text": "Хочу убедиться, что объяснение понятно. Что ещё нужно уточнить по стоимости?"
+          },
+          {
+            "script_id": "ctx_price_finish_03",
+            "tone": "concise",
+            "text": "Остались вопросы по платежу или тарифу?"
+          }
+        ]
+      }
+    }
+  },
+  "other": {
+    "initial": "clarify",
+    "stages": {
+      "clarify": {
+        "description": "Уточнение цели обращения без предположений об интенте",
+        "transitions": {
+          "technical_issue_confirmed": "diagnose",
+          "needs_escalation": "escalate",
+          "ready_to_close": "finish"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_other_clarify_01",
+            "tone": "neutral",
+            "text": "Подскажите, пожалуйста, с каким вопросом вам нужна помощь."
+          },
+          {
+            "script_id": "ctx_other_clarify_02",
+            "tone": "empathic",
+            "text": "Хочу правильно вас понять. Какой результат вы хотели бы получить?"
+          },
+          {
+            "script_id": "ctx_other_clarify_03",
+            "tone": "concise",
+            "text": "Что именно нужно уточнить или решить?"
+          }
+        ]
+      },
+      "diagnose": {
+        "description": "Сбор сведений только при подтверждённой технической проблеме",
+        "transitions": {
+          "check_attempted": "check",
+          "needs_escalation": "escalate"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_other_diagnose_01",
+            "tone": "neutral",
+            "text": "Что именно не работает и когда впервые появилась проблема?"
+          },
+          {
+            "script_id": "ctx_other_diagnose_02",
+            "tone": "consultative",
+            "text": "Давайте разберёмся по порядку. Что вы видите на экране и что уже пробовали сделать?"
+          },
+          {
+            "script_id": "ctx_other_diagnose_03",
+            "tone": "concise",
+            "text": "Есть сообщение об ошибке? Что уже проверяли?",
+            "template": "Есть ли сообщение об ошибке в сервисе «{service}»? Что уже проверяли?"
+          }
+        ]
+      },
+      "check": {
+        "description": "Проверка результата выполненного действия",
+        "transitions": {
+          "problem_persists": "diagnose",
+          "needs_escalation": "escalate",
+          "ready_to_close": "finish"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_other_check_01",
+            "tone": "neutral",
+            "text": "Что изменилось после проверки? Ошибка осталась или всё заработало?"
+          },
+          {
+            "script_id": "ctx_other_check_02",
+            "tone": "empathic",
+            "text": "Спасибо, что выполнили проверку. Расскажите, какой результат получился."
+          },
+          {
+            "script_id": "ctx_other_check_03",
+            "tone": "concise",
+            "text": "Проверка помогла или проблема сохранилась?"
+          }
+        ]
+      },
+      "escalate": {
+        "description": "Дополнительная помощь или передача вопроса",
+        "transitions": {
+          "ready_to_close": "finish"
+        },
+        "scripts": [
+          {
+            "script_id": "ctx_other_escalate_01",
+            "tone": "neutral",
+            "text": "Уточню, какие сведения нужны для дальнейшей проверки и как передать вопрос."
+          },
+          {
+            "script_id": "ctx_other_escalate_02",
+            "tone": "empathic",
+            "text": "Понимаю, что хочется получить решение. Давайте уточним следующий доступный шаг."
+          },
+          {
+            "script_id": "ctx_other_escalate_03",
+            "tone": "concise",
+            "text": "Уточню порядок дальнейшей помощи."
+          }
+        ]
+      },
+      "finish": {
+        "description": "Завершение по подтверждению оператора",
+        "transitions": {},
+        "scripts": [
+          {
+            "script_id": "ctx_other_finish_01",
+            "tone": "neutral",
+            "text": "Давайте убедимся, что все ваши вопросы учтены. Нужна ли ещё помощь?"
+          },
+          {
+            "script_id": "ctx_other_finish_02",
+            "tone": "empathic",
+            "text": "Спасибо за обращение. Осталось ли что-то, что нужно уточнить?"
+          },
+          {
+            "script_id": "ctx_other_finish_03",
+            "tone": "concise",
+            "text": "Есть ли ещё вопросы?"
+          }
+        ]
+      }
+    }
+  }
+}
