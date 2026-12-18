@@ -1,0 +1,12 @@
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Intermediate SLM tuning data
+intent_scores.json
+
+# Runtime EMR configuration
+emotional_rules.json
+synonyms_config.json

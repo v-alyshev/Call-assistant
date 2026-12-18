@@ -54,6 +54,7 @@ class Trigger:
     required_previous_speaker: Optional[str] = None
     operator_speech_pattern: Optional[str] = None
     context_window: Optional[int] = 3
+    client_intents: Optional[List[str]] = None
 
 @dataclass
 class Rule:
@@ -97,6 +98,7 @@ class DialogTurn:
     text: str
     timestamp: datetime
     emotional_state: Optional[PADState]  # None — эмоцию не определить (тишина, шум)
+    intent: Optional[str] = None
 
 @dataclass
 class PerformanceMetrics:
@@ -804,12 +806,22 @@ class EmotionalRuleEngine:
             return False, 0.0
         total_confidence *= context_conf
         
-        client_conditions = bool(trigger.client_keywords or trigger.client_emotion_pre)
+        client_conditions = bool(
+            trigger.client_keywords
+            or trigger.client_intents
+            or trigger.client_emotion_pre
+        )
         if client_conditions and speaker != Speaker.CLIENT.value:
             return False, 0.0
         if trigger.operator_speech_pattern and not client_conditions \
                 and speaker != Speaker.OPERATOR.value:
             return False, 0.0
+
+        # Семантический интент клиента
+        if trigger.client_intents:
+            conditions += 1
+            if current_turn.intent not in trigger.client_intents:
+                return False, 0.0
 
         # Ключевые слова клиента
         if trigger.client_keywords:
@@ -1573,14 +1585,20 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 
 from contextlib import asynccontextmanager
+from intent_service import intent_service
 
 @asynccontextmanager
 async def lifespan(_app):
     await engine.initialize()
-    yield
-    # Дописать отложенное сохранение перед выходом
-    if engine._save_pending:
-        await engine.save_rules()
+    await intent_service.start()
+    try:
+        yield
+    finally:
+        try:
+            if engine._save_pending:
+                await engine.save_rules()
+        finally:
+            await intent_service.stop()
 
 app = FastAPI(
     lifespan=lifespan,
@@ -1709,6 +1727,9 @@ async def analyze_dialog(request: AnalysisRequest):
             ))
         
         # Проверяем правила
+        current_turn.intent = await intent_service.classify(
+            current_turn.text, current_turn.speaker
+        )
         activated_rules = await engine.check_rules(current_turn, dialog_history)
         
         # Формируем ответ
@@ -1768,6 +1789,7 @@ async def get_rules(active_only: bool = False):
                         "total_applications": rule.total_applications,
                         "trigger": {
                             "client_keywords": rule.trigger.client_keywords,
+                            "client_intents": rule.trigger.client_intents,
                             "min_text_length": rule.trigger.min_text_length,
                             "min_turn_number": rule.trigger.min_turn_number
                         }
@@ -1807,6 +1829,7 @@ async def get_rule(rule_id: str):
                     "total_applications": rule.total_applications,
                     "trigger": {
                         "client_keywords": rule.trigger.client_keywords,
+                        "client_intents": rule.trigger.client_intents,
                         "not_keywords": rule.trigger.not_keywords,
                         "client_emotion_pre": rule.trigger.client_emotion_pre,
                         "min_text_length": rule.trigger.min_text_length,
@@ -2089,7 +2112,7 @@ class PhraseIn(BaseModel):
     text: str
     pad: Optional[PAD] = Field(None, description="Точка PAD фразы; null — тишина/шум")
     confidence: float = Field(0.0, ge=0.0, le=1.0, description="Доверие к PAD, 0..1")
-    intent: Optional[str] = Field(None, description="Смысл реплики (модуль Олега), пока не используется")
+    intent: Optional[str] = Field(None, description="Внешний интент; сервер вычисляет собственный")
     extra: Dict[str, Any] = Field(default_factory=dict,
                                   description="Всё остальное (эмоции WavLM, просодия) — только в лог")
 
@@ -2224,6 +2247,7 @@ async def phrase(req: PhraseIn):
     speaker = SPEAKER_ALIASES.get(req.speaker.strip().lower())
     if speaker is None:
         raise HTTPException(status_code=422, detail=f"Неизвестный speaker: {req.speaker}")
+    intent = await intent_service.classify(req.text, speaker)
     call = calls.setdefault(req.call_id, CallState())
     call.n += 1
     turn_id = f"{req.call_id}-{call.n}"
@@ -2232,7 +2256,8 @@ async def phrase(req: PhraseIn):
     if req.pad is not None and req.confidence > 0:
         pad = PADState(req.pad.P, req.pad.A, req.pad.D)
     turn = DialogTurn(turn_id=turn_id, speaker=speaker, text=req.text,
-                      timestamp=datetime.now(), emotional_state=pad)
+                      timestamp=datetime.now(), emotional_state=pad,
+                      intent=intent)
 
     if speaker == "client" and pad is not None:
         call.client_pads.append((pad, req.confidence))
@@ -2257,6 +2282,7 @@ async def phrase(req: PhraseIn):
     state = client_state(call)
     out = {"call_id": req.call_id, "turn_id": turn_id, "speaker": speaker,
            "text": req.text, "start": req.start, "end": req.end,
+           "intent": intent,
            "client_state": state, "hints": rank_hints(hints, state)}
     if hints:
         expire_active(call)          # старые несказанные подсказки гаснут
