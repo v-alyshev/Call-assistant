@@ -12,6 +12,7 @@ from typing import Dict, List, Optional, Tuple, Any, Set
 from dataclasses import dataclass, asdict
 from enum import Enum
 from functools import lru_cache
+from mab_module.mab_core import CallCenterBandit
 
 # ==================== МОДЕЛИ ДАННЫХ ====================
 
@@ -1625,6 +1626,13 @@ engine = EmotionalRuleEngine(_os.path.join(_HERE, "emotional_rules.json"),
 engine.demo_file_path = _os.path.join(_HERE, "demo_rules.json")
 engine.config_service.demo_config_path = _os.path.join(_HERE, "demo_synonyms.json")
 
+bandit = CallCenterBandit(
+    scripts_path=None,  # кандидаты приходят из Rule Engine
+    storage_path=_os.path.join(_HERE, "linucb_weights.json"),
+    log_path=_os.path.join(_HERE, "mab_history.jsonl"),
+)
+
+
 # Модели запросов/ответов
 class PADEmotion(BaseModel):
     pleasure: float = Field(..., ge=-1.0, le=1.0, description="Pleasure значение от -1.0 до 1.0")
@@ -2155,12 +2163,33 @@ def client_state(call: CallState) -> Optional[Dict[str, float]]:
     }
 
 
-def rank_hints(hints: List[Dict[str, Any]], state: Optional[Dict[str, float]]) -> List[Dict[str, Any]]:
-    """Порядок подсказок. Сейчас: по уровню правила и уверенности.
-    Сюда встанет рейтинг Кирилла (MAB): на вход — подсказки и точка PAD клиента."""
-    level_rank = {"A": 0, "B": 1, "C": 2}
-    return sorted(hints, key=lambda h: (level_rank.get(h["level"], 1), -h["score"]))
-
+def rank_hints(
+    hints: List[Dict[str, Any]],
+    state: Optional[Dict[str, float]],
+    intent: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    if not hints:
+        return []
+    rec = bandit.recommend(
+        intent=intent,
+        pad=state,  # state уже плоский словарь {"P", "A", "D", "confidence"} или None
+        confidence=(state or {}).get("confidence", 0.0),
+        candidate_scripts=[h["script_id"] for h in hints],
+        top_k=len(hints),
+    )
+    by_sid = {h["script_id"]: h for h in hints}
+    ranked = []
+    for item in rec["recommendations"]:
+        h = by_sid.get(item["script_id"])
+        if h is None:
+            continue
+        h["decision_id"] = rec["decision_id"]
+        h["mab_score"] = item["predicted_reward"]
+        h["mab_ucb"] = item["ucb_score"]
+        h["mab_slot"] = item["slot_type"]
+        h["mab_pulls"] = item["pulls"]
+        ranked.append(h)
+    return ranked
 
 async def settle_outcomes(call: CallState, pad: PADState, conf: float):
     """Реакция клиента на использованную подсказку = изменение его приятности (P)."""
@@ -2182,6 +2211,23 @@ async def settle_outcomes(call: CallState, pad: PADState, conf: float):
         except ValueError:
             pass
         item["hint"]["outcome"] = {"result": outcome.value, "delta": asdict(delta)}
+        h = item["hint"]
+        if h.get("decision_id") and h.get("script_id"):
+            try:
+                fb = bandit.feedback(
+                    decision_id=h["decision_id"],
+                    chosen_script=h["script_id"],
+                    after_pad=(pad.pleasure, pad.arousal, pad.dominance),
+                    after_confidence=conf,
+                    outcome=None,
+                )
+                h["outcome"]["mab"] = {
+                    "reward": fb["reward"],
+                    "updated": fb["updated"],
+                    "new_score": fb["updated_prediction"],
+                }
+            except KeyError:
+                pass
     call.waiting = []
 
 
@@ -2274,7 +2320,9 @@ async def phrase(req: PhraseIn):
     for rule, conf in activated:
         for k, resp in enumerate(rule.suggested_responses):
             hid = f"{turn_id}-{rule.rule_id}-{k}"
-            h = {"hint_id": hid, "turn_id": turn_id, "rule_id": rule.rule_id, "rule_name": rule.name,
+            h = {"hint_id": hid,
+                 "script_id": f"{rule.rule_id}:{k}",  # <-- 1. добавили стабильный ID без turn_id
+                 "turn_id": turn_id, "rule_id": rule.rule_id, "rule_name": rule.name,
                  "text": resp.text, "tone": resp.tone, "score": round(conf, 3),
                  "level": rule.level, "advice": rule.feedback_to_operator, "status": "active"}
             call.hints[hid] = h
@@ -2283,7 +2331,8 @@ async def phrase(req: PhraseIn):
     out = {"call_id": req.call_id, "turn_id": turn_id, "speaker": speaker,
            "text": req.text, "start": req.start, "end": req.end,
            "intent": intent,
-           "client_state": state, "hints": rank_hints(hints, state)}
+           "client_state": state,
+           "hints": rank_hints(hints, state, intent=intent)}
     if hints:
         expire_active(call)          # старые несказанные подсказки гаснут
         call.active = list(out["hints"])
